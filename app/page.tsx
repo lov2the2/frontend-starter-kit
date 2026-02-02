@@ -1,65 +1,99 @@
-import Image from "next/image";
+import { Code, Layers, Moon, Zap } from "lucide-react";
+
+import { SITE_CONFIG } from "@/config/site";
+import type { Feature } from "@/types";
+import { Button } from "@/components/ui/button";
+import {
+    Card,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card";
+
+const FEATURES: Feature[] = [
+    {
+        title: "Dark Mode",
+        description:
+            "Seamless light and dark theme switching with system preference detection.",
+        icon: "moon",
+    },
+    {
+        title: "Type Safe",
+        description:
+            "Built with TypeScript for robust type checking and better developer experience.",
+        icon: "code",
+    },
+    {
+        title: "Component Library",
+        description:
+            "Pre-configured shadcn/ui components that are accessible and customizable.",
+        icon: "layers",
+    },
+    {
+        title: "Fast & Modern",
+        description:
+            "Powered by Next.js App Router with server components and optimized performance.",
+        icon: "zap",
+    },
+];
+
+const ICON_MAP = {
+    moon: Moon,
+    code: Code,
+    layers: Layers,
+    zap: Zap,
+} as const;
 
 export default function Home() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+    return (
+        <>
+            {/* Hero Section */}
+            <section className="container flex flex-col items-center gap-6 py-24 text-center md:py-32">
+                <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+                    Build Beautiful Web Apps{" "}
+                    <span className="text-muted-foreground">in Minutes</span>
+                </h1>
+                <p className="max-w-[42rem] text-lg text-muted-foreground sm:text-xl">
+                    {SITE_CONFIG.description}
+                </p>
+                <div className="flex flex-col gap-4 sm:flex-row">
+                    <Button size="lg">Get Started</Button>
+                    <Button variant="outline" size="lg">
+                        View on GitHub
+                    </Button>
+                </div>
+            </section>
+
+            {/* Features Section */}
+            <section id="features" className="container py-16 md:py-24">
+                <div className="mx-auto mb-12 max-w-2xl text-center">
+                    <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+                        Everything You Need
+                    </h2>
+                    <p className="mt-4 text-lg text-muted-foreground">
+                        A carefully curated set of tools and patterns to
+                        kickstart your next project.
+                    </p>
+                </div>
+                <div className="mx-auto grid max-w-4xl gap-6 sm:grid-cols-2">
+                    {FEATURES.map((feature) => {
+                        const Icon = ICON_MAP[feature.icon as keyof typeof ICON_MAP];
+                        return (
+                            <Card key={feature.title}>
+                                <CardHeader>
+                                    <div className="mb-2 flex h-10 w-10 items-center justify-center rounded-lg bg-muted">
+                                        <Icon className="h-5 w-5" />
+                                    </div>
+                                    <CardTitle>{feature.title}</CardTitle>
+                                    <CardDescription>
+                                        {feature.description}
+                                    </CardDescription>
+                                </CardHeader>
+                            </Card>
+                        );
+                    })}
+                </div>
+            </section>
+        </>
+    );
 }
