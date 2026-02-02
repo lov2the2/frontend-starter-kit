@@ -1,5 +1,7 @@
 import type { NavLink } from "@/types";
 
+export const GITHUB_URL = "https://github.com/example/starter-kit";
+
 export const SITE_CONFIG = {
     name: "Starter Kit",
     description:
@@ -10,8 +12,13 @@ export const SITE_CONFIG = {
 export const NAV_LINKS: NavLink[] = [
     { label: "Features", href: "#features" },
     { label: "Docs", href: "#docs" },
-    { label: "GitHub", href: "#github" },
+    { label: "GitHub", href: GITHUB_URL, external: true },
 ];
+
+export const CTA_LINKS = {
+    getStarted: { label: "Get Started", href: "#features" },
+    github: { label: "View on GitHub", href: GITHUB_URL },
+} as const;
 
 export const FOOTER_CONFIG = {
     credit: "Built with Next.js, Tailwind CSS & shadcn/ui",
