@@ -1,6 +1,6 @@
 import type { NavLink } from "@/types";
 
-export const GITHUB_URL = "https://github.com/example/starter-kit";
+export const GITHUB_URL = "https://github.com/lov2the2";
 
 export const SITE_CONFIG = {
     name: "Starter Kit",
